@@ -9,39 +9,91 @@
 
 # pdf-table-pull-lite
 
+<!-- tbt-top-cta -->
+[![Run it hosted, no install](https://img.shields.io/badge/Run%20it%20hosted-no%20install-0b7285?style=for-the-badge)](https://apify.com/tidybytetools/pdf-table-pull?ref=readme_top_button)
+
+**One-line install:** `pipx install pdf-table-pull-lite` (or `pip install pdf-table-pull-lite`). Hosted runs are pay per use on Apify. Apify's free plan includes monthly credit, enough to try it.
+
+**Install in Claude Code:** `claude mcp add pdf-table-pull-lite -- uvx --from "pdf-table-pull-lite[mcp]" pdf-table-pull-lite-mcp`  
+**Use it when you ask:** "Pull the tables out of this PDF as CSV."
+
+[![Tests](https://github.com/tidybytetools/pdf-table-pull-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/pdf-table-pull-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/pdf-table-pull-lite/blob/main/LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![MCP server](https://img.shields.io/badge/MCP-stdio-purple.svg)](#use-it-with-your-ai-app-mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-green.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tidybytetools/pdf-table-pull-lite)
-[![PyPI downloads](https://img.shields.io/pypi/dm/pdf-table-pull-lite.svg)](https://pypistats.org/packages/pdf-table-pull-lite)
-[![Glama score](https://glama.ai/mcp/servers/tidybytetools/pdf-table-pull-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/pdf-table-pull-lite)
-[![Action test](https://github.com/tidybytetools/pdf-table-pull-lite/actions/workflows/action-test.yml/badge.svg)](https://github.com/tidybytetools/pdf-table-pull-lite/actions/workflows/action-test.yml)
+[![Version](https://img.shields.io/github/v/release/tidybytetools/pdf-table-pull-lite?label=version)](https://github.com/tidybytetools/pdf-table-pull-lite/releases)
+[![Apify](https://apify.com/actor-badge?actor=tidybytetools/pdf-table-pull)](https://apify.com/tidybytetools/pdf-table-pull?ref=readme)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/pdf-table-pull-lite)
+[![PyPI](https://img.shields.io/pypi/v/pdf-table-pull-lite)](https://pypi.org/project/pdf-table-pull-lite/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/pdf-table-pull-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/pdf-table-pull-lite)
+[![Glama](https://glama.ai/mcp/servers/tidybytetools/pdf-table-pull-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/pdf-table-pull-lite)
+
+🌐 [English](README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 **Free. No API key. Runs on your own computer, so your PDFs stay with you.**
 
 A tool that pulls the tables out of a text PDF and saves each one as a CSV file.
-Need Excel output, scanned PDFs or tables joined across pages? The paid version does that: **[pdf-table-pull on Gumroad](https://tidybyte.gumroad.com/l/hkxqxh)**
+
+Need it in the cloud with no install? The pay-per-use version is on [Apify](https://apify.com/tidybytetools/pdf-table-pull?ref=readme).
+
+## Is this the right tool?
+
+**Use it when** your PDF has real text (not a scan) and you want each table as a CSV file from one command, or from an AI app through MCP.
+
+**Skip it when:**
+- The PDF is a scan or photo. This tool skips those pages and tells you which ones. You need OCR (the paid version has it).
+- You want full control over every table setting in code. Use [pdfplumber](https://github.com/jsvine/pdfplumber) or [Camelot](https://github.com/camelot-dev/camelot) directly.
+- The layout is hard (merged cells, tables with no clear columns). Check the CSV by hand, or try a layout-model tool such as [Docling](https://github.com/docling-project/docling), which is a much bigger install.
+
+**Alternative to:** pdfplumber, Camelot and tabula-py, when you want a ready command and a list of skipped scan pages instead of code.
+
+## Example
+
+From a real text PDF (`ruled.pdf` in the tests folder), the first table was saved as this CSV:
+
+```csv
+Region,Q1,Q2
+North,"1,200","1,350"
+South,980,(40)
+```
+
+The same file also had 3 more tables. The tool writes one CSV file per table. Scanned, image-only pages are skipped and listed. This free tool does not write Excel and does not do OCR.
+
+![A terminal run of pdf-table-pull-lite pulling the first table from a PDF into a CSV file](docs/demo.gif)
+
+Need Excel output, scanned PDFs or tables joined across pages? The paid version does that: **[pdf-table-pull on Gumroad](https://tidybyte.gumroad.com/l/hkxqxh?utm_source=github&utm_medium=readme&utm_campaign=pdf-table-pull-lite)**
 
 Runs on your own computer, so your PDFs are never uploaded anywhere. MIT license. Python 3.10 or newer, on Windows, Mac and Linux.
 
 Also searched as: ES: extraer tablas de PDF, PDF a CSV / PT: extrair tabelas de PDF / DE: PDF-Tabellen extrahieren / FR: extraire des tableaux PDF / JA: PDFテーブル抽出、PDFをCSVに
 
+## Benchmark
+
+- PDF tables: pdf-table-pull-lite puts 100.0% of table cells in the right place. Docling gets 83.3%, and PyMuPDF find_tables gets 100.0% (a tie with the best).
+
+![Benchmark chart](https://tidybytetools.com/benchmarks/charts/pdf-tables.png)
+
+Where we lose: peak memory (66.1 vs 62.7 for pdfplumber); files per second (31.68 vs 72.29 for Camelot stream).
+
+All numbers, charts, losses and how to rerun it: [tidybytetools.com/benchmarks](https://tidybytetools.com/benchmarks/). Benchmark run: 2026-12-21 17:01 UTC.
+
 ## Links
 
-- **[Website](https://tidybytetools.github.io/tools/pdf-table-pull/)** — product page with prices and options
-- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/pdf-table-pull)** — pay only for what you use
-- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/hkxqxh)** — Excel output, scanned PDFs, tables joined across pages
+- **[Website](https://tidybytetools.com/tools/pdf-table-pull/?utm_source=github&utm_medium=readme&utm_campaign=pdf-table-pull-lite)** — product page with prices and options
+- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/pdf-table-pull?ref=readme)** — pay only for what you use
+- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/hkxqxh?utm_source=github&utm_medium=readme&utm_campaign=pdf-table-pull-lite)** — Excel output, scanned PDFs, tables joined across pages
 
 <!-- mcp-name: io.github.tidybytetools/pdf-table-pull-lite -->
-
-## Before and after
-
-Before: a text PDF (you can highlight the words) with a table. After: one CSV file per table. Scanned, image-only pages are skipped and listed. This free tool does not write Excel and does not do OCR.
+<!-- mcp-name: com.tidybytetools/pdf-table-pull-lite -->
 
 ## Install
 
 ```
 pip install pdf-table-pull-lite
+```
+
+The basic install is small. The MCP server for your AI app is optional and needs the `mcp` extra, which pulls in a bigger package:
+
+```
+pip install "pdf-table-pull-lite[mcp]"
 ```
 
 Or use pipx, which keeps it in its own space:
@@ -76,7 +128,9 @@ Saved: statement_tables/page1_table2.csv
 
 You get one CSV per table, named after its page. The CSVs open straight in Excel (they're saved as UTF-8 with a BOM so accents show correctly).
 
-`--strategy` (`-s`): `lines` is for tables with ruled borders, `text` is for tables lined up by spacing, and `auto` (the default) tries lines first, then text.
+`--strategy` (`-s`): `auto` (the default) finds tables with ruled borders first, then tables with no border lines from how the words line up (3 or more rows in steady columns, so normal paragraphs and two-column text are not mistaken for tables). `lines` is ruled tables only, `text` is borderless only. If [PyMuPDF](https://github.com/pymupdf/PyMuPDF) happens to be installed, it is asked as a second opinion on pages that look like a table we could not read; `fallback=False` in Python turns that off. Big turned or very light watermark text (like `DRAFT`) is ignored.
+
+Python: `from pdf_table_pull_lite import triage` gives a cheap per-page check (text amount, image cover, broken characters) and flags scanned pages.
 
 When you run it in a terminal it ends with one short line about the paid version. `--quiet` turns it off, and it never shows when output is piped or redirected.
 
@@ -89,7 +143,7 @@ When you run it in a terminal it ends with one short line about the paid version
 
 ## Lite vs paid
 
-| | lite (free) | [pdf-table-pull](https://tidybyte.gumroad.com/l/hkxqxh) |
+| | lite (free) | [pdf-table-pull](https://tidybyte.gumroad.com/l/hkxqxh?utm_source=github&utm_medium=readme&utm_campaign=pdf-table-pull-lite) |
 |---|---|---|
 | Text PDFs, ruled or spaced tables | yes | yes |
 | CSV output | yes | yes |
@@ -117,15 +171,13 @@ This tool is built on pdfplumber. If you want full control in your own code, use
 
 ## Use it with your AI app (MCP)
 
-There is a small free MCP server built in. It gives your AI app one tool, `extract_pdf_tables`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
+There is a small free MCP server (it needs the `mcp` extra: `pip install "pdf-table-pull-lite[mcp]"`, or just use the `uvx` command below). It gives your AI app one tool, `extract_pdf_tables`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
 
 Run it by hand to check it starts (it waits quietly for an app to talk to it):
 
 ```
-uvx --from pdf-table-pull-lite pdf-table-pull-lite-mcp
+uvx --from "pdf-table-pull-lite[mcp]" pdf-table-pull-lite-mcp
 ```
-
-Shorter way to start the same server: `uvx pdf-table-pull-lite mcp`.
 
 Pick your app below and copy the block. Restart the app after you save.
 
@@ -138,7 +190,7 @@ Open **Settings > Developer > Edit Config**. That opens `claude_desktop_config.j
   "mcpServers": {
     "pdf-table-pull-lite": {
       "command": "uvx",
-      "args": ["--from", "pdf-table-pull-lite", "pdf-table-pull-lite-mcp"]
+      "args": ["--from", "pdf-table-pull-lite[mcp]", "pdf-table-pull-lite-mcp"]
     }
   }
 }
@@ -155,7 +207,7 @@ Put the same block in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
   "mcpServers": {
     "pdf-table-pull-lite": {
       "command": "uvx",
-      "args": ["--from", "pdf-table-pull-lite", "pdf-table-pull-lite-mcp"]
+      "args": ["--from", "pdf-table-pull-lite[mcp]", "pdf-table-pull-lite-mcp"]
     }
   }
 }
@@ -171,7 +223,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
     "pdf-table-pull-lite": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "pdf-table-pull-lite", "pdf-table-pull-lite-mcp"]
+      "args": ["--from", "pdf-table-pull-lite[mcp]", "pdf-table-pull-lite-mcp"]
     }
   }
 }
@@ -180,7 +232,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
 Or add it with one command:
 
 ```
-code --add-mcp '{"name":"pdf-table-pull-lite","type":"stdio","command":"uvx","args":["--from","pdf-table-pull-lite","pdf-table-pull-lite-mcp"]}'
+code --add-mcp '{"name":"pdf-table-pull-lite","type":"stdio","command":"uvx","args":["--from","pdf-table-pull-lite[mcp]","pdf-table-pull-lite-mcp"]}'
 ```
 
 ### Cline
@@ -192,7 +244,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
   "mcpServers": {
     "pdf-table-pull-lite": {
       "command": "uvx",
-      "args": ["--from", "pdf-table-pull-lite", "pdf-table-pull-lite-mcp"],
+      "args": ["--from", "pdf-table-pull-lite[mcp]", "pdf-table-pull-lite-mcp"],
       "disabled": false,
       "autoApprove": []
     }
@@ -205,7 +257,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
 One command:
 
 ```
-codex mcp add pdf-table-pull-lite -- uvx --from pdf-table-pull-lite pdf-table-pull-lite-mcp
+codex mcp add pdf-table-pull-lite -- uvx --from "pdf-table-pull-lite[mcp]" pdf-table-pull-lite-mcp
 ```
 
 Or add this to `~/.codex/config.toml`:
@@ -213,7 +265,7 @@ Or add this to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.pdf-table-pull-lite]
 command = "uvx"
-args = ["--from", "pdf-table-pull-lite", "pdf-table-pull-lite-mcp"]
+args = ["--from", "pdf-table-pull-lite[mcp]", "pdf-table-pull-lite-mcp"]
 ```
 
 ### Gemini CLI

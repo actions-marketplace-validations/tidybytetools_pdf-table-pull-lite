@@ -22,6 +22,12 @@ class Lite(unittest.TestCase):
         tables, _ = lite.extract(F("plain.pdf"))
         self.assertEqual(tables[0]["rows"][0], ["Date", "Store", "Total"])
         self.assertEqual(len(tables[0]["rows"]), 4)
+    def test_rules_only_table_is_not_one_column(self):
+        # Only a line under the header and a line at the bottom, no vertical rules: auto must fall back to text.
+        tables, _ = lite.extract(F("rules_only.pdf"))
+        self.assertEqual(tables[0]["rows"][0], ["SKU", "Product", "Stock", "Price", "Supplier"])
+        self.assertEqual(len(tables[0]["rows"]), 8)
+        self.assertEqual(tables[0]["rows"][1], ["SKU-100", "Desk lamp", "14", "$29", "Brightco"])
     def test_scanned_skipped(self):
         tables, scanned = lite.extract(F("scanned.pdf"))
         self.assertEqual((tables, scanned), ([], [1]))

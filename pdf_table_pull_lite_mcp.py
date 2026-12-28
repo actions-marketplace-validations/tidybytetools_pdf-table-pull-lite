@@ -5,6 +5,8 @@ Run:  uvx --from git+https://github.com/tidybytetools/pdf-table-pull-lite pdf-ta
 import csv, io, os
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
+from typing import Annotated
+from pydantic import Field
 import pdf_table_pull_lite as lite
 
 mcp = FastMCP("pdf-table-pull-lite")
@@ -20,7 +22,12 @@ mcp = FastMCP("pdf-table-pull-lite")
         openWorldHint=False,     # local files only, no network
     ),
 )
-def extract_pdf_tables(path: str, pages: str = "", strategy: str = "auto", output_dir: str = "") -> list[str]:
+def extract_pdf_tables(
+    path: Annotated[str, Field(description="Full path to a text PDF on this computer.")],
+    pages: Annotated[str, Field(description="Optional page list, like \"1,3-5\". Leave empty for all pages.")] = "",
+    strategy: Annotated[str, Field(description="How to find tables: \"auto\" (default, tries borders first, then spacing), \"lines\" (tables with border lines only), or \"text\" (tables laid out with spacing only).")] = "auto",
+    output_dir: Annotated[str, Field(description="Optional folder. If set, each table is saved there as a CSV file and the file paths are returned. Leave empty to get the CSV text back.")] = "",
+) -> list[str]:
     """Pull the tables out of a local text PDF.
 
     Use this when you need the rows and columns of a table from a PDF on this
