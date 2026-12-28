@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         with:
@@ -36,7 +36,7 @@ jobs:
     name: The pages input reads only those pages
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         with:
@@ -52,7 +52,7 @@ jobs:
     name: A PDF with no tables passes by default
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         with:
@@ -64,7 +64,7 @@ jobs:
     name: fail-if-no-tables true fails the step
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         continue-on-error: true
@@ -78,7 +78,7 @@ jobs:
     name: A scanned PDF warns but passes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         with:
@@ -90,7 +90,7 @@ jobs:
     name: fail-on-scanned true fails the step
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         continue-on-error: true
@@ -104,7 +104,7 @@ jobs:
     name: No matching files fails the step
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         continue-on-error: true
@@ -117,7 +117,7 @@ jobs:
     name: A bad setting fails the step
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         continue-on-error: true
@@ -131,7 +131,7 @@ jobs:
     name: Works with python-version set
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: ptp
         uses: ./
         with:
